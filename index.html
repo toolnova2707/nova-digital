@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA DIGITAL | Modern Websites & Digital Solutions</title>
+<meta name="description" content="NOVA DIGITAL builds modern, responsive and professional websites for businesses, creators and brands.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#070b18;
+  --card:#10172b;
+  --text:#f5f7ff;
+  --muted:#a5aec5;
+  --purple:#8b5cf6;
+  --blue:#38bdf8;
+  --border:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  background:rgba(7,11,24,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-size:23px;font-weight:900;letter-spacing:1px;
+}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:white}
+.menu-btn{
+  display:none;background:none;border:0;color:white;
+  font-size:27px;cursor:pointer;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 23px;border-radius:9px;
+  background:linear-gradient(110deg,var(--purple),#5268f5);
+  color:white;font-size:14px;font-weight:700;
+  transition:.3s;border:0;cursor:pointer;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #7555e755}
+.btn-outline{
+  background:transparent;border:1px solid #ffffff35;
+}
+.btn-outline:hover{background:#ffffff12}
+.hero{
+  min-height:760px;display:flex;align-items:center;
+  position:relative;padding:140px 0 100px;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:550px;height:550px;
+  background:#713bff24;filter:blur(110px);
+  border-radius:50%;top:5%;right:-100px;
+}
+.hero:after{
+  content:"";position:absolute;width:400px;height:400px;
+  background:#0ea5e925;filter:blur(110px);
+  border-radius:50%;bottom:-100px;left:-150px;
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.tag{
+  display:inline-block;padding:9px 14px;
+  border:1px solid #8b5cf655;border-radius:30px;
+  color:#c4b5fd;background:#8b5cf615;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  margin-bottom:26px;
+}
+.hero h1{
+  font-size:clamp(43px,7vw,76px);
+  line-height:1.08;letter-spacing:-3px;font-weight:900;
+  margin-bottom:24px;
+}
+.gradient{
+  background:linear-gradient(100deg,#a78bfa,#38bdf8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  color:var(--muted);font-size:17px;line-height:1.8;
+  max-width:620px;margin-bottom:32px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:52px}
+.eyebrow{
+  color:#a78bfa;font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:13px;
+}
+.section-head h2{
+  font-size:clamp(30px,5vw,45px);
+  letter-spacing:-1.5px;margin-bottom:15px;
+}
+.section-head p{color:var(--muted);line-height:1.7}
+.projects-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.project-card{
+  background:linear-gradient(145deg,#141d35,#0c1224);
+  border:1px solid var(--border);
+  border-radius:17px;overflow:hidden;
+  transition:.35s;
+}
+.project-card:hover{
+  transform:translateY(-7px);
+  border-color:#8b5cf677;
+  box-shadow:0 15px 40px #0005;
+}
+.project-preview{
+  height:175px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#251b50,#112d50);
+}
+.project-preview:before{
+  content:"";position:absolute;width:170px;height:170px;
+  background:#a78bfa40;filter:blur(65px);border-radius:50%;
+}
+.preview-logo{
+  position:relative;font-size:30px;font-weight:900;
+  letter-spacing:1px;
+}
+.preview-logo span{color:#a78bfa}
+.project-info{padding:23px}
+.project-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:15px;flex-wrap:wrap;
+}
+.project-info h3{font-size:19px}
+.status{
+  font-size:10px;font-weight:800;letter-spacing:.5px;
+  padding:7px 10px;border-radius:30px;
+  background:#ffffff10;color:#cbd5e1;
+}
+.status.live{background:#16a34a20;color:#4ade80}
+.status.dev{background:#f59e0b18;color:#fbbf24}
+.status.demo{background:#8b5cf620;color:#c4b5fd}
+.project-info p{
+  color:var(--muted);font-size:13px;line-height:1.8;
+  min-height:70px;margin-bottom:20px;
+}
+.project-link{
+  color:#a78bfa;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.project-link:hover{color:#38bdf8}
+.project-link.disabled{color:#9ca3af;cursor:default}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.service-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:28px;transition:.3s;
+}
+.service-card:hover{transform:translateY(-5px);border-color:#8b5cf666}
+.service-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:grid;place-items:center;font-size:23px;
+  background:#8b5cf622;margin-bottom:20px;
+}
+.service-card h3{font-size:17px;margin-bottom:12px}
+.service-card p{font-size:13px;color:var(--muted);line-height:1.8}
+.about-box{
+  background:linear-gradient(120deg,#171c3b,#101a30);
+  border:1px solid var(--border);border-radius:20px;
+  padding:55px;display:grid;grid-template-columns:1.2fr .8fr;
+  gap:40px;align-items:center;
+}
+.about-box h2{font-size:35px;line-height:1.2;margin-bottom:20px}
+.about-box p{color:var(--muted);line-height:1.9;font-size:14px}
+.features{display:grid;gap:17px}
+.feature{display:flex;gap:13px;align-items:center;font-size:14px}
+.check{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:#8b5cf626;color:#a78bfa;
+}
+.contact-box{
+  text-align:center;padding:65px 25px;
+  border-radius:20px;border:1px solid #8b5cf644;
+  background:radial-gradient(ellipse at top,#39236a66,transparent 65%),#10172b;
+}
+.contact-box h2{font-size:clamp(30px,5vw,44px);margin-bottom:16px}
+.contact-box p{color:var(--muted);line-height:1.8;margin-bottom:27px}
+footer{
+  border-top:1px solid var(--border);
+  padding:27px 0;color:var(--muted);font-size:12px;
+}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.whatsapp-float{
+  position:fixed;bottom:22px;right:22px;z-index:90;
+  background:#25d366;color:white;border-radius:50px;
+  padding:14px 19px;font-size:13px;font-weight:800;
+  box-shadow:0 8px 25px #25d36644;transition:.3s;
+}
+.whatsapp-float:hover{transform:translateY(-4px)}
+.reveal{opacity:0;transform:translateY(25px);transition:all .7s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+  .projects-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-box{grid-template-columns:1fr;padding:35px}
+}
+@media(max-width:600px){
+  .nav-inner{height:67px}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:67px;left:0;width:100%;
+    background:#0b1020;padding:25px 5%;
+    flex-direction:column;align-items:flex-start;gap:23px;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+  .hero{min-height:690px;padding:125px 0 80px}
+  .hero h1{letter-spacing:-1.8px}
+  .hero p{font-size:15px}
+  .section{padding:75px 0}
+  .projects-grid,.services-grid{grid-template-columns:1fr}
+  .project-info p{min-height:auto}
+  .about-box{padding:27px}
+  .about-box h2{font-size:29px}
+  .contact-box{padding:45px 20px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">NOVA <span>DIGITAL.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="tag">✦ CREATIVE DIGITAL STUDIO</div>
+      <h1>We Build Websites That <span class="gradient">Make You Stand Out.</span></h1>
+      <p>
+        Transform your ideas into a powerful online presence.
+        NOVA DIGITAL creates modern, professional and responsive
+        websites designed to make your brand stand out.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">Explore Our Work ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">OUR WORK</div>
+      <h2>Projects & <span class="gradient">Experiments</span></h2>
+      <p>Explore our websites, ongoing projects and design concepts.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- TOPPERNOVA -->
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div class="preview-logo">TOPPER<span>NOVA</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-top">
+            <h3>TopperNova</h3>
+            <span class="status dev">IN DEVELOPMENT</span>
+          </div>
+          <p>A learning platform project focused on helping students access educational resources and study support.</p>
+          <span class="project-link disabled">Currently Building · Coming Soon</span>
+        </div>
+      </div>
+
+      <!-- SHOPNOVA -->
+      <div class="project-card reveal">
+        <div class="project-preview" style="background:linear-gradient(135deg,#173b45,#17244a)">
+          <div class="preview-logo">SHOP<span>NOVA</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-top">
+            <h3>ShopNova</h3>
+            <span class="status dev">IN DEVELOPMENT</span>
+          </div>
+          <p>An upcoming multi-category shopping website concept designed for a smooth and modern shopping experience.</p>
+          <span class="project-link disabled">Currently Building · Coming Soon</span>
+        </div>
+      </div>
+
+      <!-- TOOLNOVA -->
+      <div class="project-card reveal">
+        <div class="project-preview" style="background:linear-gradient(135deg,#17345c,#25205b)">
+          <div class="preview-logo">TOOL<span>NOVA</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-top">
+            <h3>ToolNova</h3>
+            <span class="status live">● LIVE WEBSITE</span>
+          </div>
+          <p>A collection of six free online tools: QR Code Generator, Word Counter, Age Calculator, Percentage Calculator, Case Converter and Image Resizer.</p>
+          <a class="project-link" href="https://toolnova2707.github.io/toolnova/index.html" target="_blank" rel="noopener noreferrer">View Live Website ↗</a>
+        </div>
+      </div>
+
+      <!-- RESTAURANT CONCEPT -->
+      <div class="project-card reveal">
+        <div class="project-preview" style="background:linear-gradient(135deg,#542b25,#25203d)">
+          <div class="preview-logo">FOOD<span>STUDIO</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-top">
+            <h3>Restaurant Website</h3>
+            <span class="status demo">DEMO CONCEPT</span>
+          </div>
+          <p>A sample restaurant website concept with a modern menu layout, attractive visuals and contact section.</p>
+          <span class="project-link disabled">Design Concept</span>
+        </div>
+      </div>
+
+      <!-- COACHING CONCEPT -->
+      <div class="project-card reveal">
+        <div class="project-preview" style="background:linear-gradient(135deg,#193e4d,#28205b)">
+          <div class="preview-logo">EDU<span>STUDIO</span></div>
+        </div>
+        <div class="project-info">
+          <div class="project-top">
+            <h3>Coaching Website</h3>
+            <span class="status demo">DEMO CONCEPT</span>
+          </div>
+          <p>A sample educational website concept for coaching institutes, featuring courses, learning information and enquiry options.</p>
+          <span class="project-link disabled">Design Concept</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2>Our <span class="gradient">Services</span></h2>
+      <p>Digital solutions to help bring your ideas online.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Business Websites</h3>
+        <p>Professional websites to introduce your business and build an online presence.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🍽️</div>
+        <h3>Restaurant Websites</h3>
+        <p>Modern restaurant pages with menus, business information and contact options.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛍️</div>
+        <h3>E-commerce Websites</h3>
+        <p>Online store designs to showcase products and create a smooth shopping experience.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎓</div>
+        <h3>Coaching Websites</h3>
+        <p>Websites for institutes to display courses, information and student enquiries.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Layouts designed to work smoothly across mobile phones, tablets and desktops.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <h3>Landing Pages</h3>
+        <p>Focused landing pages to present your services, products or ideas clearly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-box reveal">
+      <div>
+        <div class="eyebrow">ABOUT NOVA DIGITAL</div>
+        <h2>Ideas Into <span class="gradient">Digital Experiences.</span></h2>
+        <p>
+          NOVA DIGITAL is a creative web development brand focused on
+          building modern and useful websites. Our aim is to turn ideas
+          into clean digital experiences with thoughtful design,
+          responsive layouts and user-friendly interfaces.
+        </p>
+      </div>
+      <div class="features">
+        <div class="feature"><span class="check">✓</span> Modern and clean UI design</div>
+        <div class="feature"><span class="check">✓</span> Mobile-friendly layouts</div>
+        <div class="feature"><span class="check">✓</span> User-focused experience</div>
+        <div class="feature"><span class="check">✓</span> Business-focused solutions</div>
+        <div class="feature"><span class="check">✓</span> Dedicated project communication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div class="eyebrow">LET'S WORK TOGETHER</div>
+      <h2>Have a Project in <span class="gradient">Mind?</span></h2>
+      <p>
+        Let's discuss your idea and explore how we can bring it online.
+        Contact NOVA DIGITAL on WhatsApp.
+      </p>
+      <a class="btn" href="https://wa.me/919811678375?text=Hello%20NOVA%20DIGITAL!%20I%20am%20interested%20in%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer">
+        Chat on WhatsApp ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="logo">NOVA <span>DIGITAL.</span></div>
+    <p>© 2026 NOVA DIGITAL. All rights reserved.</p>
+    <p>Designed with purpose. Built for the web.</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/919811678375?text=Hello%20NOVA%20DIGITAL!%20I%20need%20a%20website." target="_blank" rel="noopener noreferrer">
+  WhatsApp ↗
+</a>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
